@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8eee2">
+<meta name="description" content="2027 春節嘉義阿里山三天兩夜小旅行">
+<title>羊咩咩春遊日記｜嘉義・阿里山 3日小旅行</title>
+<style>
+:root{--cream:#faf7ed;--paper:#fffdf7;--sage:#a9bda5;--sage2:#e6eee2;--deep:#536c58;--pink:#e8bdb2;--brown:#716454;--ink:#514d43;--line:#e9e2d4;--gold:#d6ad65}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;line-height:1.65}
+button{font:inherit}.wrap{max-width:680px;margin:auto;padding:0 16px 100px}
+.hero{position:relative;margin:0 -16px 18px;padding:35px 22px 28px;background:linear-gradient(155deg,#e6eee2,#f7eadf 75%);overflow:hidden;border-radius:0 0 30px 30px}
+.hero:before{content:"☁";position:absolute;right:25px;top:8px;font-size:46px;color:#fff9;transform:rotate(-12deg)}
+.hero:after{content:"✿";position:absolute;right:36px;bottom:35px;font-size:44px;color:#d6ad6588}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--deep);font-weight:800}.hero h1{font-size:29px;line-height:1.25;margin:8px 0;color:#4f6653}.hero p{margin:8px 0 0;font-size:14px;color:#6d6b5d}
+.sheep{font-size:55px;position:absolute;right:22px;bottom:14px;filter:drop-shadow(0 3px 0 #ffffff80)}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.pill{font-size:12px;background:#ffffffa8;border:1px solid #fff;border-radius:99px;padding:5px 10px;color:#5d705e}
+.nav{display:flex;gap:8px;position:sticky;top:0;z-index:5;padding:10px 0;background:var(--cream)}
+.nav label{border:1px solid var(--line);background:var(--paper);color:var(--brown);border-radius:14px;padding:9px 6px;font-weight:700;font-size:13px;flex:1;text-align:center;cursor:pointer}
+.navradio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#tab-itinerary:checked~.nav label[for="tab-itinerary"],#tab-tips:checked~.nav label[for="tab-tips"],#tab-food:checked~.nav label[for="tab-food"]{background:var(--deep);color:white;border-color:var(--deep)}
+#tab-itinerary:checked~#itinerary,#tab-tips:checked~#tips,#tab-food:checked~#food{display:block}
+.section-title{display:flex;align-items:center;gap:8px;margin:22px 0 12px;color:var(--deep);font-size:18px;font-weight:850}
+.section-title small{font-size:11px;color:#9a927f;font-weight:500}
+.daytabs{display:flex;gap:8px;margin:12px 0 15px}.daytabs label{border:1px solid var(--line);background:var(--paper);color:var(--brown);border-radius:14px;padding:10px 5px;font-weight:700;font-size:13px;flex:1;text-align:center;cursor:pointer}.daytabs span{display:block;font-size:11px;font-weight:500;opacity:.8}.dayradio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.daycontent{display:none!important}#pick-day1:checked~.daytabs label[for="pick-day1"],#pick-day2:checked~.daytabs label[for="pick-day2"],#pick-day3:checked~.daytabs label[for="pick-day3"]{background:var(--deep);color:white;border-color:var(--deep)}#pick-day1:checked~.daycontents #day0,#pick-day2:checked~.daycontents #day1,#pick-day3:checked~.daycontents #day2{display:block!important}
+.dayhead{background:var(--sage2);border-radius:20px;padding:15px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.dayhead strong{font-size:18px;color:var(--deep)}.dayhead small{display:block;color:#73816e;font-size:12px}.dayhead .weather{font-size:25px}
+.timeline{position:relative;margin-left:9px;padding-left:23px;border-left:2px dashed #bdcbb6}
+.event{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:13px 14px;margin:0 0 12px;box-shadow:0 3px 10px #74654a0a}
+.event:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--sage);border:3px solid var(--cream);left:-31px;top:18px}
+.event.meal:before{background:var(--pink)}.event.drive:before{background:var(--gold)}
+.time{font-size:12px;color:var(--deep);font-weight:850;letter-spacing:.3px}.event h3{margin:3px 0 5px;font-size:15px;color:#554f43}.event p{font-size:13px;margin:5px 0;color:#746d60}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tag{font-size:11px;padding:3px 8px;border-radius:99px;background:#edf2e9;color:#5f755e}.tag.pink{background:#f8eae5;color:#9b6d63}.tag.gold{background:#f7f0df;color:#96763e}
+.event a,.link{color:#607b62;text-decoration:none;font-weight:700;font-size:12px;border-bottom:1px dotted #9eaf98}
+.details{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}.details summary{font-size:12px;color:var(--deep);font-weight:800;cursor:pointer}.details div{font-size:12px;color:#766f62;padding-top:7px}
+.stay{background:#f1eee3;border-radius:17px;padding:13px 15px;margin-top:14px;font-size:13px}.stay b{color:var(--deep)}
+.note{background:#fff6e7;border:1px solid #f0e3c8;border-radius:17px;padding:14px;margin:12px 0;font-size:13px}.note b{color:#987543}
+.foodgrid{display:grid;grid-template-columns:1fr;gap:9px}.food{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:12px 14px}.food b{color:#5b705a;font-size:14px}.food p{margin:4px 0;font-size:12px;color:#786f62}
+.panel{display:none}.panel.active{display:block}
+.reminder{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0}.reminder h3{margin:0 0 6px;color:var(--deep);font-size:15px}.reminder p{font-size:13px;margin:0;color:#71695d}
+.share{width:100%;border:0;background:var(--deep);color:#fff;border-radius:16px;padding:13px;font-weight:800;margin:16px 0 6px;cursor:pointer}
+.footer{text-align:center;color:#9b927f;font-size:11px;padding:22px 0}.footer .lamb{font-size:26px}
+.maplink{display:inline-block;margin-top:5px;font-size:12px;color:#617b62;text-decoration:none;font-weight:800}
+@media(min-width:600px){.wrap{padding-left:22px;padding-right:22px}.hero{margin-left:-22px;margin-right:-22px;padding-left:28px}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="eyebrow">LITTLE SHEEP TRAVEL JOURNAL · 2027</div>
+ <h1>羊咩咩春遊日記</h1>
+ <div style="font-size:17px;font-weight:800;color:#71836d">嘉義・阿里山・雲林</div>
+ <p>三天兩夜的山林、湖景與慢旅行 ♡</p>
+ <div class="pills"><span class="pill">📅 2/6 – 2/8</span><span class="pill">🧧 大年初一～初三</span><span class="pill">🚗 自駕小旅行</span></div>
+ <div class="sheep">🐑</div>
+</header>
+
+<input class="navradio" type="radio" name="mainpage" id="tab-itinerary" checked>
+<input class="navradio" type="radio" name="mainpage" id="tab-tips">
+<input class="navradio" type="radio" name="mainpage" id="tab-food">
+<div class="nav" role="tablist" aria-label="網站分頁">
+ <label for="tab-itinerary">🗓 每日行程</label>
+ <label for="tab-tips">🎒 旅遊提醒</label>
+ <label for="tab-food">🍴 美食清單</label>
+</div>
+
+<section id="itinerary" class="panel">
+ <div class="section-title">今天要去哪裡？ <small>點選日期切換行程</small></div>
+ <div class="day-switcher">
+  <input class="dayradio" type="radio" name="tripday" id="pick-day1" checked>
+  <input class="dayradio" type="radio" name="tripday" id="pick-day2">
+  <input class="dayradio" type="radio" name="tripday" id="pick-day3">
+  <div class="daytabs" role="tablist" aria-label="選擇旅遊日期">
+   <label for="pick-day1">DAY 1<span>2/6 初一</span></label>
+   <label for="pick-day2">DAY 2<span>2/7 初二</span></label>
+   <label for="pick-day3">DAY 3<span>2/8 初三</span></label>
+  </div>
+  <div class="daycontents">
+   <div id="day0" class="daycontent">
+  <div class="dayhead"><div><strong>Day 1｜湖畔與午後賞展</strong><small>員林 → 嘉義太保・故宮南院</small></div><div class="weather">🏛️</div></div>
+  <div class="timeline">
+   <article class="event meal"><div class="time">11:30 – 13:00</div><h3>🍚 員林市區午餐</h3><p>出發前先在員林用餐，避開國道休息站初一中午人潮。</p><div class="meta"><span class="tag pink">午餐 90 分鐘</span><span class="tag">員林市區</span></div><details class="details"><summary>餐廳口袋名單</summary><div>精緻台式個人套餐：食添飯中式餐廳。義法簡餐／早午餐：ATTIC 小閣樓。春節營業時間請提前致電確認。</div></details>
+   </article>
+   <article class="event drive"><div class="time">13:30 – 14:30</div><h3>🚗 員林出發 → 太保</h3><p>走國道 1 號或國道 3 號，接台 82 線快速道路南下。</p><div class="meta"><span class="tag gold">車程約 1 小時</span><span class="tag">建議先至飯店寄放行李</span></div><a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=員林市&destination=棒棒積木飯店" target="_blank" rel="noopener">開啟導航 ↗</a></article>
+   <article class="event"><div class="time">14:30 – 15:00</div><h3>🧳 飯店寄放行李／辦理入住</h3><p>抵達棒棒積木飯店，稍作休息後步行前往故宮南院。</p><div class="meta"><span class="tag">住宿：棒棒積木飯店</span><span class="tag">步行前往展館</span></div></article>
+   <article class="event"><div class="time">15:00 – 17:30</div><h3>🏛️ 國立故宮博物院南部院區</h3><p>先欣賞亞洲藝術文物展覽，再走出館外漫步至美橋與至善湖畔，感受夕陽與夜間燈光倒影。</p><div class="meta"><span class="tag">參觀約 1 小時 45 分</span><span class="tag">湖畔散步約 45 分</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=國立故宮博物院南部院區" target="_blank" rel="noopener">景點導航 ↗</a><details class="details"><summary>小提醒</summary><div>原規劃週六及春節連假期間館內通常開放至 18:00；出發前請再確認當年度春節公告與展覽開放時間。</div></details></article>
+   <article class="event meal"><div class="time">18:00 – 19:30</div><h3>🍲 故宮大道周邊晚餐</h3><p>首選蘊味·臺菜嘉餚；日式備案築日食堂。</p><div class="meta"><span class="tag pink">晚餐 90 分鐘</span><span class="tag">回飯店休息</span></div><details class="details"><summary>餐廳資訊與候位提醒</summary><div>蘊味主打嘉義在地食材台菜，可考慮烤魚、茶油三杯雞、豆腐料理。築日食堂提供海鮮湯麵、烤物與壽司丼飯，原資料為現場候位、不接受電話訂位，建議約 17:30 先登記；春節規則請再確認。</div></details></article>
+  </div>
+  <div class="stay">🛏️ <b>今晚住宿｜棒棒積木飯店（太保）</b><br>晚餐後回飯店休息，也可體驗館內發光積木設施，為隔天早起上山養足精神。</div>
+ </div>
+
+ <div id="day1" class="daycontent">
+  <div class="dayhead"><div><strong>Day 2｜阿里山森林慢旅</strong><small>太保 → 阿里山 → 奮起湖 → 二延平 → 太保</small></div><div class="weather">🌲</div></div>
+  <div class="note"><b>🚗 動線策略：由遠到近、不走回頭路</b><br>早上先直達阿里山，之後沿台 18 線由東往西下山，依序安排奮起湖、二延平步道。</div>
+  <div class="timeline">
+   <article class="event meal"><div class="time">06:30 – 07:30</div><h3>🥐 飯店早餐</h3><p>於棒棒積木飯店享用早餐，春節分流制建議選最早場次。</p><div class="meta"><span class="tag pink">早餐 60 分鐘</span></div></article>
+   <article class="event drive"><div class="time">07:30 – 09:45</div><h3>🚗 太保 → 阿里山森林遊樂區</h3><p>台 82 線接國道 3 號中埔交流道，再轉台 18 線上山。</p><div class="meta"><span class="tag gold">車程約 2–2.5 小時</span></div><a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=棒棒積木飯店&destination=阿里山國家森林遊樂區" target="_blank" rel="noopener">開啟導航 ↗</a></article>
+   <article class="event"><div class="time">10:00 – 12:45</div><h3>🌲 阿里山森林遊樂區</h3><p>搭乘沼平線或神木線小火車節省體力，串聯姊妹潭、受鎮宮、香林神木與巨木群棧道。</p><div class="meta"><span class="tag">園區約 2 小時 45 分</span><span class="tag">小火車依現場班次</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=阿里山國家森林遊樂區" target="_blank" rel="noopener">園區位置 ↗</a><details class="details"><summary>行程彈性提醒</summary><div>約 12:45 離開園區下山，原估約 45 分鐘抵達奮起湖；春節山路車流、停車及小火車候車時間可能影響後續行程。</div></details></article>
+   <article class="event meal"><div class="time">13:30 – 15:15</div><h3>🍱 奮起湖老街午餐與散策</h3><p>建議優先停放第三停車場，再步行進入老街。</p><div class="meta"><span class="tag pink">午餐＋散步約 105 分</span><span class="tag">鐵路便當／山城小吃</span></div><details class="details"><summary>午餐與點心推薦</summary><div>經典雙主菜鐵路便當：奮起湖大飯店。熱炒合菜：芳渼庭園餐廳，苦茶油麵線、苦茶油雞、山葵雞湯。點心可找現烤檜木甜甜圈、手工愛玉、草仔粿；時間體力許可可走奮起湖木馬棧道。餐廳春節營業與訂位請先確認。</div></details><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=奮起湖老街" target="_blank" rel="noopener">老街導航 ↗</a></article>
+   <article class="event drive"><div class="time">15:15 – 15:45</div><h3>🚗 奮起湖 → 二延平步道</h3><p>沿台 18 線前往 52.8K 附近步道入口。</p><div class="meta"><span class="tag gold">車程約 25 分鐘</span></div></article>
+   <article class="event"><div class="time">15:45 – 17:15</div><h3>☁️ 二延平步道・茶園雲海</h3><p>沿石板與木棧階梯穿梭茶園、竹林，前往觀雲平台，欣賞雲海、茶園層次與夕陽。</p><div class="meta"><span class="tag">步道約 90 分鐘</span><span class="tag">海拔約 1,400 公尺</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=二延平步道" target="_blank" rel="noopener">步道導航 ↗</a><details class="details"><summary>安全提醒</summary><div>攜帶防風外套、手電筒或手機照明；依天候、路況與體力調整折返時間，天色變暗或起霧時不要勉強走完全程。</div></details></article>
+   <article class="event drive"><div class="time">17:30 – 18:45</div><h3>🚗 下山 → 朴子／太保晚餐</h3><p>回平地後可前往朴子市區，或直接回飯店周邊用餐。</p><div class="meta"><span class="tag gold">車程依路況調整</span></div></article>
+   <article class="event meal"><div class="time">18:45 – 20:00</div><h3>🍛 晚餐：仙悅居／飯店周邊</h3><p>朴子市區推薦仙悅居；不想繞路可回蘊味·臺菜嘉餚或築日食堂。</p><div class="meta"><span class="tag pink">晚餐約 75 分鐘</span></div><details class="details"><summary>推薦菜色</summary><div>仙悅居可留意蟹黃豆腐煲、糖醋咕咾肉；春節營業與訂位請事先確認。</div></details></article>
+  </div>
+  <div class="stay">🛏️ <b>今晚住宿｜棒棒積木飯店（太保）</b><br>早點休息，隔天退房後前往雲林草嶺石壁。</div>
+ </div>
+
+ <div id="day2" class="daycontent">
+  <div class="dayhead"><div><strong>Day 3｜竹林療癒・平安返家</strong><small>太保 → 雲林草嶺石壁 → 員林</small></div><div class="weather">🎋</div></div>
+  <div class="timeline">
+   <article class="event meal"><div class="time">07:30 – 08:30</div><h3>🥪 飯店早餐・整理行李</h3><p>享用早餐後辦理退房，預計 09:00 出發。</p><div class="meta"><span class="tag pink">早餐 60 分鐘</span><span class="tag">退房</span></div></article>
+   <article class="event drive"><div class="time">09:00 – 10:30</div><h3>🚗 太保 → 草嶺石壁</h3><p>北上接國道 3 號，轉 149 乙、149 甲線前往雲林古坑草嶺石壁。</p><div class="meta"><span class="tag gold">車程約 1.5 小時</span></div><a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=棒棒積木飯店&destination=木馬古道%20草嶺石壁" target="_blank" rel="noopener">開啟導航 ↗</a></article>
+   <article class="event"><div class="time">10:30 – 12:30</div><h3>🎋 木馬古道・孟宗竹林浴</h3><p>步道全長約 2.3 公里，穿梭於孟宗竹林與杉林，享受森林療癒。</p><div class="meta"><span class="tag">步行約 2 小時</span><span class="tag">平緩路線為主</span></div><details class="details"><summary>沿途亮點</summary><div>步道位於草嶺石壁森林療癒園區，沿途有竹編藝術裝置；可視時間與體力走至中後段木馬古道觀景台／風之舞台，遠眺茶園山景。</div></details><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=木馬古道%20草嶺石壁" target="_blank" rel="noopener">步道導航 ↗</a></article>
+   <article class="event meal"><div class="time">12:30 – 14:00</div><h3>🍕 石壁／草嶺山林風味午餐</h3><p>景觀簡餐首選霧里雲間；中式合菜備案仙霞嶺餐廳。</p><div class="meta"><span class="tag pink">午餐 90 分鐘</span></div><details class="details"><summary>餐廳口袋名單</summary><div>霧里雲間景觀餐廳：窯烤披薩、簡餐、鬆餅與高山時蔬。仙霞嶺餐廳：苦茶油雞、炸溪蝦等山產合菜；原資料營業至 15:00，務必先確認春節營業時間。</div></details></article>
+   <article class="event drive"><div class="time">14:30 – 16:00</div><h3>🚗 草嶺石壁 → 員林</h3><p>午後沿 149 乙線接國道 3 號北返員林。</p><div class="meta"><span class="tag gold">車程約 1.5 小時</span><span class="tag">預計 16:00 抵達</span></div><a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=木馬古道%20草嶺石壁&destination=員林市" target="_blank" rel="noopener">開啟導航 ↗</a></article>
+   <article class="event meal"><div class="time">晚上</div><h3>🎉 員林晚餐・快樂回家</h3><p>若還想聚餐慶祝，可考慮蒸氣海鮮鍋物海總派對；也可以回家輕鬆休息。</p><div class="meta"><span class="tag pink">自由安排</span></div></article>
+  </div>
+  <div class="stay">🏡 <b>旅程結束｜平安回到員林</b><br>三天兩夜的小旅行，帶著滿滿山景與回憶回家 ♡</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="tips" class="panel">
+ <div class="section-title">🎒 春節三天兩夜貼心提醒</div>
+ <div class="reminder"><h3>📌 1. 餐廳訂位優先順序</h3><p>2/6～2/8 為春節尖峰，建議 1 月中旬起優先確認蘊味·臺菜嘉餚、芳渼庭園餐廳、仙悅居、仙霞嶺餐廳等桌菜／合菜餐廳。營業時間、訂位規則以店家最新公告為準。</p></div>
+ <div class="reminder"><h3>🧥 2. 保暖與照明</h3><p>阿里山約 2,200 公尺，二延平步道約 1,400 公尺，氣溫偏低且容易起霧。採洋蔥式穿法：防風外套＋保暖中層，並準備防滑健行鞋。</p></div>
+ <div class="reminder"><h3>🔦 3. 山區步道安全</h3><p>二延平步道午後可能天色轉暗，帶手電筒或手機照明。依天候、能見度與體力彈性折返，不必為了夕陽勉強趕路。</p></div>
+ <div class="reminder"><h3>🚙 4. 春節交通預留緩衝</h3><p>阿里山、奮起湖與熱門步道停車可能壅塞。小火車班次、停車狀況及山路車程都可能變動，建議預留緩衝並以當日導航為準。</p></div>
+ <div class="reminder"><h3>🎟️ 5. 出發前再次確認</h3><p>故宮南院開館時間、阿里山園區及小火車班次、餐廳春節營業時間、飯店早餐場次與入住規定，請於出發前向官方或店家確認。</p></div>
+</section>
+
+<section id="food" class="panel">
+ <div class="section-title">🍴 旅途美食口袋名單</div>
+ <div class="section-title" style="font-size:15px">Day 1｜員林・太保</div>
+ <div class="foodgrid">
+  <div class="food"><b>食添飯中式餐廳</b><p>員林午餐｜精緻台式個人套餐</p></div>
+  <div class="food"><b>ATTIC 小閣樓</b><p>員林午餐備案｜義法簡餐、早午餐</p></div>
+  <div class="food"><b>蘊味·臺菜嘉餚</b><p>太保晚餐首選｜嘉義食材台菜、烤魚、茶油三杯雞</p></div>
+  <div class="food"><b>築日食堂</b><p>太保晚餐備案｜海鮮湯麵、烤物、壽司丼飯</p></div>
+ </div>
+ <div class="section-title" style="font-size:15px">Day 2｜阿里山・奮起湖・朴子</div>
+ <div class="foodgrid">
+  <div class="food"><b>奮起湖大飯店</b><p>午餐｜經典雙主菜鐵路便當</p></div>
+  <div class="food"><b>芳渼庭園餐廳</b><p>午餐備案｜苦茶油麵線、苦茶油雞、山葵雞湯</p></div>
+  <div class="food"><b>奮起湖老街小吃</b><p>點心｜檜木甜甜圈、手工愛玉、草仔粿</p></div>
+  <div class="food"><b>仙悅居</b><p>晚餐｜蟹黃豆腐煲、糖醋咕咾肉</p></div>
+ </div>
+ <div class="section-title" style="font-size:15px">Day 3｜草嶺石壁・員林</div>
+ <div class="foodgrid">
+  <div class="food"><b>霧里雲間景觀餐廳</b><p>午餐首選｜手工窯烤披薩、簡餐、鬆餅、高山時蔬</p></div>
+  <div class="food"><b>仙霞嶺餐廳</b><p>午餐備案｜苦茶油雞、炸溪蝦等山產合菜</p></div>
+  <div class="food"><b>海總派對</b><p>員林晚餐｜蒸氣海鮮鍋物</p></div>
+ </div>
+ <div class="note" style="margin-top:15px"><b>♡ 小提醒</b><br>以上為行程提供的餐廳口袋名單，並非即時確認的營業或訂位資訊。春節期間請先聯絡店家確認。</div>
+</section>
+
+<button class="share" id="shareBtn">♡ 分享這趟小旅行給旅伴</button>
+<div class="footer"><div class="lamb">🐑 🌿 🐑</div>願這趟旅程有好天氣、好風景，還有好多好吃的！<br>Made with love · Little Sheep Travel Journal</div>
+</div>
+<script>
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+ const shareData={title:'羊咩咩春遊日記｜嘉義・阿里山 3日小旅行',text:'一起來看我們的 2027 春節三天兩夜行程！'};
+ try{
+  if(navigator.share) await navigator.share(shareData);
+  else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert('頁面網址已複製！若是以本機檔案開啟，請直接把 HTML 檔傳給旅伴。');}
+  else alert('請使用瀏覽器的分享功能，或直接把 HTML 檔傳給旅伴。');
+ }catch(e){}
+});
+</script>
+</body>
+</html>
