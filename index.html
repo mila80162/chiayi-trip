@@ -156,18 +156,7 @@ button{font:inherit}.wrap{max-width:680px;margin:auto;padding:0 16px 100px}
  <div class="note" style="margin-top:15px"><b>♡ 小提醒</b><br>以上為行程提供的餐廳口袋名單，並非即時確認的營業或訂位資訊。春節期間請先聯絡店家確認。</div>
 </section>
 
-<button class="share" id="shareBtn">♡ 分享這趟小旅行給旅伴</button>
 <div class="footer"><div class="lamb">🐑 🌿 🐑</div>願這趟旅程有好天氣、好風景，還有好多好吃的！<br>Made with love · Little Sheep Travel Journal</div>
 </div>
-<script>
-document.getElementById('shareBtn').addEventListener('click',async()=>{
- const shareData={title:'羊咩咩春遊日記｜嘉義・阿里山 3日小旅行',text:'一起來看我們的 2027 春節三天兩夜行程！'};
- try{
-  if(navigator.share) await navigator.share(shareData);
-  else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert('頁面網址已複製！若是以本機檔案開啟，請直接把 HTML 檔傳給旅伴。');}
-  else alert('請使用瀏覽器的分享功能，或直接把 HTML 檔傳給旅伴。');
- }catch(e){}
-});
-</script>
 </body>
 </html>
